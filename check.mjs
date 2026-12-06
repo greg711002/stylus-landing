@@ -137,6 +137,12 @@ for (const page of PAGES) {
   if (!/<meta name="theme-color" content="#f4f8fb">/.test(html)) {
     problems.push(`PWA ${page.label}: theme-color does not match the manifest`);
   }
+  const installButton = html.match(/<button[^>]*data-install-btn[^>]*>/);
+  if (!installButton) {
+    problems.push(`PWA ${page.label}: the install button is missing`);
+  } else if (!/\bhidden\b/.test(installButton[0])) {
+    problems.push(`PWA ${page.label}: the install button must start hidden until beforeinstallprompt fires`);
+  }
 
   const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   const dupIds = ids.filter((id, i) => ids.indexOf(id) !== i);

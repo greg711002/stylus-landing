@@ -167,7 +167,7 @@ The site installs to the home screen and works offline after the first visit.
 - **Strategy** — navigations are network-first with a cache fallback and, failing that,
   `offline.html`; static assets are cache-first with a background refresh. Anything not
   precached is cached on first use.
-- **Updating** — bump `VERSION` in `sw.js` (currently `'v5'`). The cache name is
+- **Updating** — bump `VERSION` in `sw.js` (currently `'v7'`). The cache name is
   `stylus-` + version, and activation deletes every older `stylus-*` cache, so a new
   version forces a clean refresh. `skipWaiting()` + `clients.claim()` mean the update is
   picked up on the next load without a hard reload.
@@ -179,6 +179,14 @@ The site installs to the home screen and works offline after the first visit.
   Two host requirements: serve `.webmanifest` as `application/manifest+json` (Chrome
   refuses `application/octet-stream`; `serve.mjs` already maps it) and serve over
   HTTPS in production (service workers are blocked on plain HTTP, `localhost` excepted).
+- **Install button** — every page carries a fixed "Install app" pill
+  (`<button class="install-btn" hidden data-install-btn>`), translated through the
+  `install_app` key. It starts `hidden` and is revealed by `beforeinstallprompt`, whose
+  `preventDefault()` defers the browser prompt to the click; the click calls
+  `prompt()` and the pill disappears once the install is accepted or `appinstalled`
+  fires. Browsers that never fire that event (Firefox, iOS Safari) therefore never see
+  it and keep using their own menu item — the button is a shortcut for Chrome, not the
+  only way to install.
 - `offline.html` must stay self-contained. It is served for any failed navigation,
   including every localised path (`/pl/`, `/ar/`, …), where a relative `assets/…` path
   would resolve to `/pl/assets/…` and break. It carries one short line per language
@@ -247,6 +255,11 @@ close-on-Escape (with focus back on the summary), close-on-outside-click and
 close-on-resize — and then checks, with a second dropdown in the page, that opening one
 closes the other in both directions and that the closed panel is not painted.
 
-Last full run (2026-11-25, all sixteen locales): `check.mjs` exit 0, `verify.mjs`
-38/38 × 16, `layout.mjs` 7/7 × 16, `pwa.mjs` 127/127, `probe-nav.mjs` and
-`probe-switcher.mjs` 0 problems (16 locales × 13 widths, 320–1440 px, LTR and RTL).
+Last full run (2026-12-06, all sixteen locales): `check.mjs` exit 0 (73 locale keys,
+70 checked local references, 0 untranslated strings), `verify.mjs` 38/38 × 16 across
+`run-all.sh`, `layout.mjs` 7/7 × 16 with per-locale `SHOTS`, `pwa.mjs` 127/127,
+`probe-nav.mjs` and `probe-switcher.mjs` 0 problems (16 locales × 13 widths,
+320–1440 px, LTR and RTL). The published build
+(https://greg711002.github.io/stylus-landing/) was re-checked live after the install
+button landed: `pwa.mjs` 127/127 with zero Chrome installability errors and
+`verify.mjs` 38/38 on `en`, `ru` and `ar`.
