@@ -16,7 +16,7 @@
  */
 'use strict';
 
-var VERSION = 'v6';
+var VERSION = 'v7';
 var CACHE_PREFIX = 'stylus-';
 var CACHE_NAME = CACHE_PREFIX + VERSION;
 var OFFLINE_URL = './offline.html';

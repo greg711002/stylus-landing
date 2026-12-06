@@ -256,4 +256,33 @@
   Array.prototype.forEach.call(yearNodes, function (node) {
     node.textContent = String(new Date().getFullYear());
   });
+
+  /* ------------------------------------------------------------- install --- */
+  /* A visible "Install app" pill, shown only once the browser is ready to
+     install (beforeinstallprompt). Browsers that never fire the event (iOS
+     Safari, Firefox desktop) simply keep it hidden. */
+  var deferredPrompt = null;
+  var installBtn = document.querySelector('[data-install-btn]');
+
+  window.addEventListener('beforeinstallprompt', function (event) {
+    event.preventDefault();
+    deferredPrompt = event;
+    if (installBtn) { installBtn.hidden = false; }
+  });
+
+  if (installBtn) {
+    installBtn.addEventListener('click', function () {
+      if (!deferredPrompt) { return; }
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function (choice) {
+        if (choice.outcome === 'accepted' && installBtn) { installBtn.hidden = true; }
+        deferredPrompt = null;
+      });
+    });
+  }
+
+  window.addEventListener('appinstalled', function () {
+    deferredPrompt = null;
+    if (installBtn) { installBtn.hidden = true; }
+  });
 }());

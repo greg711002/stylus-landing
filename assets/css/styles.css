@@ -425,3 +425,21 @@ html:lang(ar) h1,html:lang(ar) h2,html:lang(ar) h3{line-height:1.4}
   .team__list{animation:none!important}
   .team__list > li:nth-child(n+6){display:none}
 }
+
+/* --- Install CTA (PWA) ---------------------------------------------------- */
+/* Fixed pill revealed by beforeinstallprompt in main.js, so installing is
+   discoverable without hunting for the browser's address-bar icon. Hidden by
+   the [hidden] attribute otherwise; the selector below must stay stronger than
+   the display rule above, otherwise the attribute loses to .install-btn and the
+   button would show on every page from the start. */
+.install-btn{
+  position:fixed;inset-inline-end:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,32px);z-index:90;
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 22px;border-radius:999px;
+  background:var(--navy);color:#fff;
+  font-size:16px;font-weight:400;line-height:1.2;text-align:center;
+  box-shadow:0 14px 38px rgba(43,63,108,.28);
+  transition:background-color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease);
+}
+.install-btn:hover{background:var(--navy-hover);transform:translateY(-1px)}
+.install-btn[hidden]{display:none}
