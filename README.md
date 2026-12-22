@@ -207,11 +207,15 @@ The site installs to the home screen and works offline after the first visit.
   and on the breakpoint crossing, so no panel can be left open behind a resized window.
 - Motion respects `prefers-reduced-motion`: the logo marquee stops and the team grid
   collapses to a single column.
-- Accessibility: one `h1`, landmark regions, `aria-current` on the active language and the
+- Accessibility: landmark regions, `aria-current` on the active language and the
   active dot, labelled carousel controls, native `<details>`/`<summary>` disclosure
   widgets (keyboard-operable without extra ARIA), `aria-expanded` on the mobile hamburger,
   visible focus rings, 24 px minimum touch targets (WCAG 2.5.8 AA) and body text at
   ≥ 4.5:1 contrast (WCAG 1.4.3 AA).
+- Heading levels start at `h2`: the hero title is `<h2 class="hero__title">` by request,
+  and every section title is an `h2`, so the document carries no `h1`. Screen-reader
+  navigation still works through the landmark regions and the `h2` outline, but a single
+  top-level `h1` would be the conventional choice if the page is ever used standalone.
 
 ## Checks
 
